@@ -7,6 +7,16 @@
     backdrop-filter: blur(14px);
 }
 
+.reading-progress {
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 3px;
+    pointer-events: none;
+    background: var(--primary-text);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
 .header-inner {
     display: flex;
     min-height: 68px;

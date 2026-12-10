@@ -38,3 +38,56 @@
         transition-property: opacity;
     }
 }
+
+/* Decorations sit behind the content and follow the active theme. */
+body { isolation: isolate; }
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+    width: min(34vw, 360px);
+    height: min(68vh, 500px);
+    mask-image: radial-gradient(ellipse at center, #000 12%, transparent 70%);
+    transition: opacity 250ms ease;
+    opacity: 0;
+}
+
+body::before {
+    right: -5vw;
+    bottom: 2vh;
+    background: repeating-linear-gradient(132deg, transparent 0 29px, #f43e62 30px 31px, transparent 32px 49px);
+}
+
+body::after {
+    left: -6vw;
+    top: 30vh;
+    background: repeating-radial-gradient(ellipse at 0 88%, transparent 0 26px, #277e5d 27px 28px, transparent 29px 45px);
+}
+
+[data-theme="dark"] body::before { opacity: .18; }
+[data-theme="light"] body::after { opacity: .17; }
+
+@keyframes ember-drift {
+    from { transform: translate(0, 0); }
+    to { transform: translate(5px, -10px); }
+}
+
+@keyframes wind-drift {
+    from { transform: translate(0, 0) rotate(0); }
+    to { transform: translate(8px, -3px) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-theme="dark"] body::before,
+    [data-theme="dark"] .hero-ornament-devil::after {
+        animation: ember-drift 8s ease-in-out infinite alternate;
+    }
+
+    [data-theme="light"] body::after,
+    [data-theme="light"] .hero-ornament-spirit::after {
+        animation: wind-drift 11s ease-in-out infinite alternate;
+    }
+}

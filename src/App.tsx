@@ -23,8 +23,12 @@ export function App({ initialYear }: { initialYear: number }) {
             <main id="main-content" tabIndex={-1}>
                 <Hero />
                 <Projects />
-                <Stack />
-                <Education />
+                <div className="profile-grid section-shell">
+                    <Stack />
+                    <div className="profile-sidebar">
+                        <Education />
+                    </div>
+                </div>
                 {visibleCertifications.length > 0 && <Certifications />}
                 <Contact />
             </main>

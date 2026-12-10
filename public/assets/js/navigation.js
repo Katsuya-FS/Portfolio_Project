@@ -2,7 +2,31 @@ export function InitializeNavigation() {
     const menu = document.querySelector('.menu-toggle');
     const navigation = document.querySelector('#primary-nav');
 
-    if (!menu || !navigation) return;
+    const header = document.querySelector('#site-header');
+    if (!header || !menu || !navigation) return;
+
+    const progress = header.querySelector('.reading-progress');
+    let frame = 0;
+
+    function updateProgress() {
+        frame = 0;
+        const root = document.documentElement;
+        const distance = root.scrollHeight - root.clientHeight;
+        const fraction = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
+        progress.style.transform = `scaleX(${fraction})`;
+    }
+
+    function scheduleProgress() {
+        if (!frame) frame = requestAnimationFrame(updateProgress);
+    }
+
+    if (progress) {
+        updateProgress();
+        window.addEventListener('scroll', scheduleProgress, { passive: true });
+        window.addEventListener('resize', scheduleProgress);
+        window.addEventListener('pageshow', scheduleProgress);
+        new ResizeObserver(scheduleProgress).observe(document.body);
+    }
 
     function setMenuOpen(open) {
         menu.setAttribute('aria-expanded', String(open));

@@ -1,7 +1,6 @@
 type SkillGroup = {
     category: string;
     technologies: readonly { name: string; icon: string }[];
-    status?: 'Learning' | 'AI-assisted development';
 };
 
 export const stack: readonly SkillGroup[] = [
@@ -18,12 +17,10 @@ export const stack: readonly SkillGroup[] = [
     {
         category: 'Backend',
         technologies: [{ name: 'Node.js', icon: 'nodejs' }, { name: 'Express', icon: 'express' }],
-        status: 'Learning',
     },
     {
         category: 'Database',
         technologies: [{ name: 'SQL', icon: 'sql' }, { name: 'PostgreSQL', icon: 'postgresql' }],
-        status: 'Learning',
     },
     {
         category: 'Build and deployment',
@@ -36,6 +33,5 @@ export const stack: readonly SkillGroup[] = [
     {
         category: 'AI Agents',
         technologies: [{ name: 'Codex', icon: 'codex' }],
-        status: 'AI-assisted development',
     },
 ];

@@ -12,9 +12,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
         define: {
             __CONTACT_SETTINGS__: {
                 email: env.PORTFOLIO_EMAIL ?? '',
-                github: env.PORTFOLIO_GITHUB ?? '',
                 linkedin: env.PORTFOLIO_LINKEDIN ?? '',
-                facebook: env.PORTFOLIO_FACEBOOK ?? '',
                 resume: env.PORTFOLIO_RESUME_URL ?? '',
             },
         },

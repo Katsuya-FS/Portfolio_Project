@@ -24,9 +24,7 @@ Set these variables in `.env.local` for local builds or in Vercel’s project en
 
 ```dotenv
 PORTFOLIO_EMAIL=you@example.com
-PORTFOLIO_GITHUB=https://github.com/yourusername
 PORTFOLIO_LINKEDIN=https://www.linkedin.com/in/yourusername/
-PORTFOLIO_FACEBOOK=https://www.facebook.com/yourusername
 PORTFOLIO_RESUME_URL=https://example.com/resume.pdf
 ```
 

@@ -2,7 +2,7 @@
     font-family: Inter, system-ui, sans-serif;
     font-synthesis: none;
     --display: Manrope, Inter, system-ui, sans-serif;
-    --shell: min(1120px, calc(100% - 64px));
+    --shell: min(1240px, calc(100% - 64px));
     --radius: 16px;
     --devil-gradient: linear-gradient(118deg, #17131b 34%, #36101f 100%);
     --spirit-gradient: linear-gradient(118deg, #f4fbf7 35%, #d1eddf 100%);

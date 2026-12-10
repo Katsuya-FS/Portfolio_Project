@@ -30,6 +30,7 @@ export function Header() {
                     <span className="theme-label">Devil Union</span>
                 </button>
             </div>
+            <span className="reading-progress" aria-hidden="true" />
         </header>
     );
 }

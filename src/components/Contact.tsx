@@ -1,21 +1,22 @@
-import { contactEmail, socialLinks } from '../config';
+import { contactEmail, linkedinUrl } from '../config';
 
 export function Contact() {
     return (
         <section className="contact-section section-shell" id="contact" aria-labelledby="contact-title">
             <div className="contact-heading">
                 <h2 id="contact-title">Get in touch</h2>
-                <a className="button button-primary" href={`mailto:${contactEmail}`}>Email me</a>
+                <a className="contact-email" href={`mailto:${contactEmail}`}>{contactEmail}</a>
             </div>
-            <ul className="social-links" role="list">
-                {socialLinks.filter(({ url }) => url !== '').map(({ type, url }) => (
-                    <li key={type}>
-                        <a className="button button-quiet" href={url}>
-                            {type} <span aria-hidden="true">↗</span>
-                        </a>
-                    </li>
-                ))}
-            </ul>
+            <div className="contact-actions">
+                <a className="button button-quiet" href="https://github.com/Katsuya-FS">
+                    GitHub <span aria-hidden="true">↗</span>
+                </a>
+                {linkedinUrl ? (
+                    <a className="button button-quiet" href={linkedinUrl}>LinkedIn <span aria-hidden="true">↗</span></a>
+                ) : (
+                    <button className="button button-quiet" type="button" disabled>LinkedIn</button>
+                )}
+            </div>
         </section>
     );
 }
