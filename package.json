@@ -1,8 +1,25 @@
 {
+  "name": "portfolio-project",
+  "private": true,
+  "type": "module",
   "engines": {
     "node": "22.x"
   },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build && vite build --ssr src/entry-server.tsx --outDir .cache/prerender --emptyOutDir && node scripts/prerender.mjs",
+    "preview": "vite preview"
+  },
   "dependencies": {
-    "motion": "^14.6.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2"
   }
 }

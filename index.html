@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A passionate software developer who's eager to learn and collaborate.">
+    <meta property="og:title" content="Cyrone James Alcordo — Software Developer">
+    <meta property="og:description" content="A passionate software developer who's eager to learn and collaborate.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0A0A0F">
+    <title>Cyrone James Alcordo — Software Developer</title>
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%assets/img/favicon.svg?v=1">
+    <script>
+        {
+            const themeCookie = document.cookie.split('; ').find((cookie) => cookie.startsWith('theme='));
+            const savedTheme = themeCookie?.slice('theme='.length);
+
+            if (savedTheme === 'dark' || savedTheme === 'light') {
+                document.documentElement.dataset.theme = savedTheme;
+                document.querySelector('meta[name="theme-color"]').content = savedTheme === 'light' ? '#F4FBF7' : '#0A0A0F';
+            } else if (!themeCookie) {
+                document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="%BASE_URL%assets/css/tokens.css">
+    <link rel="stylesheet" href="%BASE_URL%assets/css/base.css">
+    <link rel="stylesheet" href="%BASE_URL%assets/css/components.css?v=2">
+    <link rel="stylesheet" href="%BASE_URL%assets/css/themes.css">
+    <link rel="stylesheet" href="%BASE_URL%assets/css/responsive.css?v=2">
+    <link rel="stylesheet" href="%BASE_URL%assets/css/education-hero.css?v=2">
+    <link rel="stylesheet" href="%BASE_URL%assets/css/projects.css?v=3">
+    <link rel="stylesheet" href="%BASE_URL%assets/css/contact.css?v=3">
+    <link rel="stylesheet" href="%BASE_URL%assets/css/sections.css?v=16">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
