@@ -2,7 +2,7 @@ import { education } from '../data/education';
 
 export function Education() {
     return (
-        <section id="education" aria-labelledby="education-title">
+        <section className="education-section section-shell" id="education" aria-labelledby="education-title">
             <div className="section-intro">
                 <h2 id="education-title">Education</h2>
             </div>

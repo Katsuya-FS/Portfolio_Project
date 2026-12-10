@@ -1,24 +1,28 @@
+import { assetUrl } from '../config';
 import { stack } from '../data/stack';
 
 export function Stack() {
     return (
-        <section id="stack" aria-labelledby="stack-title">
+        <section className="stack-section section-shell" id="stack" aria-labelledby="stack-title">
             <div className="section-intro">
-                <h2 id="stack-title">Technical skills</h2>
+                <h2 id="stack-title">Tech Stack</h2>
             </div>
-            <dl className="stack-groups">
+            <div className="stack-groups">
                 {stack.map(({ category, technologies, status }) => (
-                    <div className="stack-group" key={category}>
-                        <dt>{category}</dt>
-                        <dd>
-                            {status && <span className="stack-status">{status}</span>}
-                            <ul className="tag-list" role="list">
-                                {technologies.map((technology) => <li key={technology}>{technology}</li>)}
-                            </ul>
-                        </dd>
-                    </div>
+                    <article className="stack-group" key={category}>
+                        <h3>{category}</h3>
+                        {status && <p className="stack-status">{status}</p>}
+                        <ul className="technology-list" role="list">
+                            {technologies.map(({ name, icon }) => (
+                                <li key={name}>
+                                    <img src={assetUrl(`img/tech/${icon}.svg`)} alt="" width={32} height={32} loading="lazy" />
+                                    {name}
+                                </li>
+                            ))}
+                        </ul>
+                    </article>
                 ))}
-            </dl>
+            </div>
         </section>
     );
 }

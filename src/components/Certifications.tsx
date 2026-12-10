@@ -34,8 +34,6 @@ function wrap(index: number) {
 export function Certifications() {
     const [activeIndex, setActiveIndex] = useState(0);
     const active = certifications[activeIndex];
-    const previous = certifications[wrap(activeIndex - 1)];
-    const next = certifications[wrap(activeIndex + 1)];
 
     return (
         <section
@@ -57,19 +55,30 @@ export function Certifications() {
                     <span aria-hidden="true">←</span>
                 </button>
                 <div className="certificate-stack">
-                    <div className="certificate-neighbor certificate-neighbor-previous" aria-hidden="true">
-                        <CertificateArtwork image={previous.image} />
-                    </div>
-                    <div className="certificate-neighbor certificate-neighbor-next" aria-hidden="true">
-                        <CertificateArtwork image={next.image} />
-                    </div>
-                    <div className="certificate-card">
-                        <CertificateArtwork image={active.image} />
-                        <div className="certificate-details">
-                            <h3>{active.title}</h3>
-                            {!active.image && <p>Placeholder</p>}
-                        </div>
-                    </div>
+                    {certifications.map((certificate, index) => {
+                        const offset = wrap(index - activeIndex);
+                        let slot = 'hidden';
+                        if (offset === 0) slot = 'active';
+                        else if (offset === 1) slot = 'next';
+                        else if (offset === count - 1) slot = 'previous';
+
+                        return (
+                            <div
+                                key={certificate.id}
+                                className="certificate-card"
+                                data-slot={slot}
+                                aria-hidden={slot !== 'active'}
+                            >
+                                <div className="certificate-art">
+                                    <CertificateArtwork image={certificate.image} />
+                                </div>
+                                <div className="certificate-details">
+                                    <h3>{certificate.title}</h3>
+                                    {!certificate.image && <p>Placeholder</p>}
+                                </div>
+                            </div>
+                        );
+                    })}
                 </div>
                 <button
                     className="button button-quiet certificate-arrow"

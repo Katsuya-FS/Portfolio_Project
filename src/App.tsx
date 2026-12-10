@@ -22,10 +22,8 @@ export function App({ initialYear }: { initialYear: number }) {
             <main id="main-content" tabIndex={-1}>
                 <Hero />
                 <Projects />
-                <div className="background-grid section-shell">
-                    <Stack />
-                    <Education />
-                </div>
+                <Stack />
+                <Education />
                 <Certifications />
                 <Contact />
             </main>

@@ -112,10 +112,6 @@
         aspect-ratio: 1.4;
     }
 
-    .background-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 28px;
-    }
 }
 
 @media (max-width: 360px) {

@@ -19,7 +19,7 @@ export function Header() {
                 </button>
                 <nav id="primary-nav" className="nav-links" aria-label="Primary navigation">
                     <a href="#projects">Projects</a>
-                    <a href="#stack">Skills</a>
+                    <a href="#stack">Tech Stack</a>
                     <a href="#education">Education</a>
                     <a href="#certifications">Certifications</a>
                     <a href="#contact">Contact</a>
