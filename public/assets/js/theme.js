@@ -1,40 +1,22 @@
-import { ThemeCookieLifetimeSeconds, ThemeTransitionDurationMilliseconds } from './constants.js?v=2';
+import { ThemeCookieLifetimeSeconds } from './constants.js?v=2';
 
 export function InitializeTheme() {
-    const RootElement = document.documentElement;
-    const ThemeToggleButton = document.querySelector('.theme-toggle');
-    const ThemeLabel = document.querySelector('.theme-label');
+    const root = document.documentElement;
+    const toggle = document.querySelector('.theme-toggle');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
 
-    const SetTheme = (ThemeName) => {
-        RootElement.dataset.theme = ThemeName;
-        const IsLightTheme = ThemeName === 'light';
+    function applyTheme(theme) {
+        const isLight = theme === 'light';
+        root.dataset.theme = theme;
+        toggle?.setAttribute('aria-pressed', String(isLight));
+        themeColor?.setAttribute('content', isLight ? '#faf8f5' : '#141218');
+    }
 
-        ThemeToggleButton?.setAttribute('aria-pressed', String(IsLightTheme));
-        ThemeToggleButton?.setAttribute(
-            'aria-label',
-            `Switch to ${IsLightTheme ? 'dark' : 'light'} theme`,
-        );
+    applyTheme(root.dataset.theme);
 
-        if (ThemeLabel) ThemeLabel.textContent = IsLightTheme ? 'Dark Mode' : 'Light Mode';
-
-        document.cookie = `theme=${ThemeName}; Max-Age=${ThemeCookieLifetimeSeconds}; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
-    };
-
-    const PreferredTheme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    SetTheme(RootElement.dataset.theme || PreferredTheme);
-
-    ThemeToggleButton?.addEventListener('click', () => {
-        const NextTheme = RootElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        const ReduceMotionPreference = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (ReduceMotionPreference) {
-            SetTheme(NextTheme);
-            return;
-        }
-
-        RootElement.classList.add('theme-morph');
-        void RootElement.offsetWidth;
-        SetTheme(NextTheme);
-        window.setTimeout(() => RootElement.classList.remove('theme-morph'), ThemeTransitionDurationMilliseconds);
+    toggle?.addEventListener('click', () => {
+        const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        applyTheme(theme);
+        document.cookie = `theme=${theme}; Max-Age=${ThemeCookieLifetimeSeconds}; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
     });
 }

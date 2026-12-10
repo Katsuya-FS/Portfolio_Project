@@ -1,7 +1,5 @@
 export const ThemeTransitionDurationMilliseconds = 800;
 export const ThemeCookieLifetimeSeconds = 31536000;
-export const ProjectCounterDigits = 2;
-export const ProjectCenterObserverRootMargin = '0px -45% 0px -45%';
 export const NavigationObserverRootMargin = '-35% 0px -55% 0px';
 export const RevealObserverThreshold = 0.12;
 export const MinimumParticleCount = 30;

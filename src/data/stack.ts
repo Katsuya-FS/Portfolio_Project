@@ -1,6 +1,4 @@
 export const stack = {
-    Frontend: ['HTML', 'CSS', 'JavaScript', 'PHP', 'React'],
-    Backend: ['PHP', 'Node.Js', 'REST APIs', 'C#'],
-    Database: ['MySQL', 'SSMS'],
-    'AI Tools': ['Claude', 'ChatGPT', 'Copilot'],
+    Frontend: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
+    'Build and deployment': ['Vite', 'Vercel', 'GitHub Pages'],
 };

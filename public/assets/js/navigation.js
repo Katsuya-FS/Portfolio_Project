@@ -1,36 +1,31 @@
-import { NavigationObserverRootMargin } from './constants.js?v=2';
-
 export function InitializeNavigation() {
-    const NavigationLinks = [...document.querySelectorAll('.nav-links a')];
-    const MenuToggleButton = document.querySelector('.menu-toggle');
-    const PrimaryNavigation = document.querySelector('#primary-nav');
-    const PageSections = ['home', 'stack', 'education', 'projects', 'contact']
-        .map((SectionId) => document.getElementById(SectionId))
-        .filter(Boolean);
+    const menu = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('#primary-nav');
 
-    MenuToggleButton?.addEventListener('click', () => {
-        const IsMenuOpen = MenuToggleButton.getAttribute('aria-expanded') !== 'true';
-        MenuToggleButton.setAttribute('aria-expanded', String(IsMenuOpen));
-        MenuToggleButton.setAttribute('aria-label', IsMenuOpen ? 'Close navigation' : 'Open navigation');
-        PrimaryNavigation?.classList.toggle('is-open', IsMenuOpen);
+    if (!menu || !navigation) return;
+
+    function setMenuOpen(open) {
+        menu.setAttribute('aria-expanded', String(open));
+        navigation.classList.toggle('is-open', open);
+    }
+
+    menu.addEventListener('click', () => setMenuOpen(menu.getAttribute('aria-expanded') === 'false'));
+    navigation.addEventListener('click', (event) => {
+        const link = event.target.closest('a');
+        if (!link || menu.getAttribute('aria-expanded') !== 'true') return;
+
+        setMenuOpen(false);
+        const heading = document.getElementById(link.hash.slice(1))?.querySelector('h2');
+        heading?.setAttribute('tabindex', '-1');
+        heading?.focus({ preventScroll: true });
     });
 
-    NavigationLinks.forEach((NavigationLink) => {
-        NavigationLink.addEventListener('click', () => {
-            MenuToggleButton?.setAttribute('aria-expanded', 'false');
-            PrimaryNavigation?.classList.remove('is-open');
-        });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+            setMenuOpen(false);
+            menu.focus();
+        }
     });
 
-    const NavigationObserver = new IntersectionObserver((ObserverEntries) => {
-        ObserverEntries.forEach((ObserverEntry) => {
-            if (!ObserverEntry.isIntersecting) return;
-
-            NavigationLinks.forEach((NavigationLink) => {
-                NavigationLink.classList.toggle('active', NavigationLink.hash === `#${ObserverEntry.target.id}`);
-            });
-        });
-    }, { rootMargin: NavigationObserverRootMargin });
-
-    PageSections.forEach((PageSection) => NavigationObserver.observe(PageSection));
+    matchMedia('(max-width: 760px)').addEventListener('change', () => setMenuOpen(false));
 }

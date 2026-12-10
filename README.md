@@ -1,6 +1,6 @@
-# Black Clover themed portfolio
+# Cyrone James Alcordo | Portfolio
 
-A responsive, single-page portfolio inspired by Asta’s Devil Union and Yuno’s Full Spirit Dive. React and TypeScript render the page. Vite builds static HTML and bundles the React client. The site assets and interaction modules live in `public/assets/`.
+A responsive portfolio for Cyrone James Alcordo with project demos, source links, and light and dark appearances. React and TypeScript render the page. Vite builds static HTML and bundles the React client. The site assets and interaction modules live in `public/assets/`.
 
 ## Run locally
 
@@ -18,18 +18,19 @@ npm run build
 npm run preview
 ```
 
-## Contact and social links
+## Contact, social links, and résumé
 
-The Contact section uses direct email and social links. To customize them, set these variables in `.env.local` for local builds or in Vercel’s project environment for deployed builds.
+Set these variables in `.env.local` for local builds or in Vercel’s project environment for deployed builds to customize the contact, social, and résumé links.
 
 ```dotenv
 PORTFOLIO_EMAIL=you@example.com
 PORTFOLIO_GITHUB=https://github.com/yourusername
 PORTFOLIO_LINKEDIN=https://www.linkedin.com/in/yourusername/
 PORTFOLIO_FACEBOOK=https://www.facebook.com/yourusername
+PORTFOLIO_RESUME_URL=https://example.com/resume.pdf
 ```
 
-These values are public and are applied at build time. Rebuild or redeploy after changing them. The theme preference is stored in a one-year `theme` cookie. First-time visitors use their system color preference.
+These values are public and are applied at build time. The résumé link appears in the hero when a public HTTPS URL is configured. Rebuild or redeploy after changing the settings. The theme preference is stored in a one-year `theme` cookie. First-time visitors use their system color preference.
 
 ## Deploy
 

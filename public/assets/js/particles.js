@@ -27,18 +27,21 @@ export function InitializeParticles() {
     const Particles = [];
     let CanvasWidth = 0;
     let CanvasHeight = 0;
+    let CanvasPixelRatio = 1;
     let AnimationFrameId = 0;
 
     const ResizeCanvas = () => {
         const CanvasBounds = ParticleCanvas.getBoundingClientRect();
-        CanvasWidth = ParticleCanvas.width = CanvasBounds.width * devicePixelRatio;
-        CanvasHeight = ParticleCanvas.height = CanvasBounds.height * devicePixelRatio;
-        CanvasContext.scale(devicePixelRatio, devicePixelRatio);
+        CanvasWidth = CanvasBounds.width;
+        CanvasHeight = CanvasBounds.height;
+        CanvasPixelRatio = devicePixelRatio;
+        ParticleCanvas.width = Math.round(CanvasWidth * CanvasPixelRatio);
+        ParticleCanvas.height = Math.round(CanvasHeight * CanvasPixelRatio);
     };
 
     const CreateParticle = () => ({
-        PositionX: Math.random() * CanvasWidth / devicePixelRatio,
-        PositionY: Math.random() * CanvasHeight / devicePixelRatio,
+        PositionX: Math.random() * CanvasWidth,
+        PositionY: Math.random() * CanvasHeight,
         Radius: Math.random() * ParticleRadiusVariation + ParticleRadiusMinimum,
         VerticalVelocity: Math.random() * ParticleVerticalSpeedVariation + ParticleVerticalSpeedMinimum,
         HorizontalVelocity: (Math.random() - 0.5) * ParticleHorizontalSpeedVariation,
@@ -51,7 +54,7 @@ export function InitializeParticles() {
 
         if (Particle.PositionY < -ParticleWrapOffset) {
             Object.assign(Particle, CreateParticle(), {
-                PositionY: CanvasHeight / devicePixelRatio + ParticleWrapOffset,
+                PositionY: CanvasHeight + ParticleWrapOffset,
             });
         }
     };
@@ -74,7 +77,9 @@ export function InitializeParticles() {
     };
 
     const DrawParticles = () => {
-        CanvasContext.clearRect(0, 0, CanvasWidth, CanvasHeight);
+        CanvasContext.resetTransform();
+        CanvasContext.clearRect(0, 0, ParticleCanvas.width, ParticleCanvas.height);
+        CanvasContext.scale(CanvasPixelRatio, CanvasPixelRatio);
 
         const AmbientSections = [...document.querySelectorAll('[data-ambient]')];
         const ActiveAmbientSection = AmbientSections.find((AmbientSection) => {
