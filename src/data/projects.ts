@@ -1,4 +1,19 @@
-export const projects = [
+type Project = {
+    id: string;
+    title: string;
+    summary: string;
+    decision: string;
+    stack: string[];
+    image: { path: string; width: number; height: number; alt: string };
+    featured: boolean;
+} & (
+    | { sample?: false; tryIt: string; live: string; repo: string }
+    | { sample: true; tryIt?: never; live?: never; repo?: never }
+);
+
+const sampleImage = { path: 'img/project-placeholder.svg', width: 1200, height: 900, alt: '' };
+
+export const projects: Project[] = [
     {
         id: 'azureplay',
         featured: true,
@@ -22,5 +37,35 @@ export const projects = [
         image: { path: 'img/convenience-store-quiz.webp', width: 1120, height: 660, alt: 'An active Philippine peso question in the Money Quiz' },
         live: 'https://katsuya-fs.github.io/ConvenienceStoreSimulation/',
         repo: 'https://github.com/Katsuya-FS/ConvenienceStoreSimulation',
+    },
+    {
+        id: 'campus-event-finder',
+        featured: false,
+        sample: true,
+        title: 'Campus Event Finder',
+        summary: 'A concept for browsing campus events by date, venue, and student organization.',
+        decision: 'Group events by date so students can scan what is happening this week.',
+        stack: ['React', 'TypeScript', 'Vite'],
+        image: sampleImage,
+    },
+    {
+        id: 'inventory-tracker',
+        featured: false,
+        sample: true,
+        title: 'Inventory Tracker',
+        summary: 'A concept for tracking stock levels and inventory changes in a small store.',
+        decision: 'Keep a history of stock adjustments so staff can explain changes in quantity.',
+        stack: ['React', 'Node.js', 'PostgreSQL'],
+        image: sampleImage,
+    },
+    {
+        id: 'study-planner',
+        featured: false,
+        sample: true,
+        title: 'Study Planner',
+        summary: 'A concept for organizing assignments, deadlines, and study sessions.',
+        decision: 'Show upcoming deadlines in one list so students can prioritize across subjects.',
+        stack: ['HTML', 'CSS', 'JavaScript'],
+        image: sampleImage,
     },
 ];

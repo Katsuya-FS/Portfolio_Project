@@ -15,6 +15,8 @@ export const certifications: readonly Certification[] = [
     { kind: 'placeholder', id: 'certificate-5', title: 'Certificate 5' },
 ];
 
-export const visibleCertifications = certifications.filter(
-    (certificate) => import.meta.env.DEV || certificate.kind === 'credential',
-);
+const credentials = certifications.filter((certificate) => certificate.kind === 'credential');
+
+export const visibleCertifications = import.meta.env.DEV || credentials.length === 0
+    ? certifications
+    : credentials;

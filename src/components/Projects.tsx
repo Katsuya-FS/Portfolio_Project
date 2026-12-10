@@ -8,9 +8,10 @@ export function Projects() {
                 <h2 id="projects-title">Selected projects</h2>
             </div>
             <div className="project-grid">
-                {projects.map(({ id, title, summary, decision, tryIt, stack, image, live, repo, featured }) => (
+                {projects.map(({ id, title, summary, decision, tryIt, stack, image, live, repo, featured, sample }) => (
                     <article className={featured ? 'project-card project-card-featured' : 'project-card'} id={id} key={id} aria-labelledby={`${id}-title`}>
                         <div className="project-heading">
+                            {sample && <p className="project-sample">Sample project</p>}
                             <h3 id={`${id}-title`}>{title}</h3>
                             <p className="project-summary">{summary}</p>
                         </div>
@@ -24,24 +25,28 @@ export function Projects() {
                             decoding="async"
                         />
                         <div className="project-card-copy">
-                            <div className="project-links">
-                                <a className="button button-primary" href={live} aria-label={`Live demo for ${title}`}>
-                                    Live demo <span aria-hidden="true">↗</span>
-                                </a>
-                                <a className="button button-quiet" href={repo} aria-label={`Source code for ${title}`}>
-                                    Source code <span aria-hidden="true">↗</span>
-                                </a>
-                            </div>
-                            <ul className="tag-list" aria-label="Technologies used" role="list">
+                            {!sample && (
+                                <div className="project-links">
+                                    <a className="button button-primary" href={live} aria-label={`Live demo for ${title}`}>
+                                        Live demo <span aria-hidden="true">↗</span>
+                                    </a>
+                                    <a className="button button-quiet" href={repo} aria-label={`Source code for ${title}`}>
+                                        Source code <span aria-hidden="true">↗</span>
+                                    </a>
+                                </div>
+                            )}
+                            <ul className="tag-list" aria-label={sample ? 'Proposed technologies' : 'Technologies used'} role="list">
                                 {stack.map((technology) => <li key={technology}>{technology}</li>)}
                             </ul>
                             <dl className="project-story">
+                                {!sample && (
+                                    <div>
+                                        <dt>Try it</dt>
+                                        <dd>{tryIt}</dd>
+                                    </div>
+                                )}
                                 <div>
-                                    <dt>Try it</dt>
-                                    <dd>{tryIt}</dd>
-                                </div>
-                                <div>
-                                    <dt>Design decision</dt>
+                                    <dt>{sample ? 'Design idea' : 'Design decision'}</dt>
                                     <dd>{decision}</dd>
                                 </div>
                             </dl>
