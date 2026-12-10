@@ -70,7 +70,7 @@
     justify-content: center;
     gap: 7px;
     padding: 0 12px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--control-border);
     border-radius: 8px;
     background: var(--surface);
     font-size: .8rem;
@@ -81,7 +81,6 @@
     display: inline-flex;
 }
 
-.theme-toggle[aria-pressed="true"],
 .theme-toggle:hover,
 .menu-toggle:hover,
 .menu-toggle[aria-expanded="true"] {
@@ -90,6 +89,7 @@
 }
 
 .theme-icon {
+    color: var(--primary-text);
     font-size: 1.15rem;
     line-height: 1;
 }
@@ -101,7 +101,7 @@
     justify-content: center;
     gap: 9px;
     padding: 8px 14px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--control-border);
     border-radius: 8px;
     font-size: .85rem;
     font-weight: 650;

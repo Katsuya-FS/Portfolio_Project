@@ -1,0 +1,40 @@
+.hero,
+.contact-section {
+    position: relative;
+    isolation: isolate;
+    background: var(--devil-gradient);
+}
+
+.hero::before,
+.contact-section::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--spirit-gradient);
+    opacity: 0;
+    pointer-events: none;
+    content: "";
+}
+
+[data-theme="light"] .hero::before,
+[data-theme="light"] .contact-section::before {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .js-ready body,
+    .js-ready body *,
+    .js-ready body *::before,
+    .js-ready body *::after {
+        transition-property: color, background-color, border-color, outline-color, box-shadow;
+        transition-duration: 250ms;
+        transition-timing-function: ease-in-out;
+    }
+
+    .js-ready .hero::before,
+    .js-ready .contact-section::before,
+    .js-ready .hero-ornament {
+        transition-property: opacity;
+    }
+}

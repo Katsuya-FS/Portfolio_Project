@@ -7,7 +7,7 @@ function BrowserApp({ initialYear }: { initialYear: number }) {
     useEffect(() => {
         const interactionScript = document.createElement('script');
         interactionScript.type = 'module';
-        interactionScript.src = assetUrl('js/main.js?v=11');
+        interactionScript.src = assetUrl('js/main.js?v=13');
         document.head.append(interactionScript);
 
         return () => interactionScript.remove();

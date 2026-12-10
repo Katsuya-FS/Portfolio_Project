@@ -7,7 +7,6 @@
     padding: clamp(22px, 4vw, 38px);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    background: var(--hero-gradient);
 }
 
 .contact-heading h2 {

@@ -27,5 +27,5 @@ export function InitializeNavigation() {
         }
     });
 
-    matchMedia('(max-width: 760px)').addEventListener('change', () => setMenuOpen(false));
+    matchMedia('(max-width: 840px)').addEventListener('change', () => setMenuOpen(false));
 }

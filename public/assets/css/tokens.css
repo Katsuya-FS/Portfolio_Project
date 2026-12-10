@@ -4,40 +4,42 @@
     --display: Manrope, Inter, system-ui, sans-serif;
     --shell: min(1120px, calc(100% - 64px));
     --radius: 16px;
+    --devil-gradient: linear-gradient(118deg, #17131b 34%, #36101f 100%);
+    --spirit-gradient: linear-gradient(118deg, #f4fbf7 35%, #d1eddf 100%);
 }
 
+/* Asta — Devil Union */
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #141218;
-    --surface: #1c1922;
-    --surface-2: #25212c;
-    --border: #3a333f;
-    --text: #fbf5f4;
-    --text-muted: #c2b6c2;
-    --primary-text: #ff9d9b;
-    --action-bg: #ffacaa;
-    --action-hover: #ffc4bf;
-    --action-text: #2c151e;
-    --focus: #ff9d9b;
-    --hero-gradient: linear-gradient(118deg, #18151d 34%, #301c2b 100%);
-    --portrait-frame: #492d40;
-    --shadow: 0 18px 32px #0b080e4d;
+    --bg: #110e14;
+    --surface: #19151d;
+    --surface-2: #251b26;
+    --border: #42313d;
+    --control-border: #8c717f;
+    --text: #fff5f4;
+    --text-muted: #c9b7c3;
+    --primary-text: #ff8596;
+    --action-bg: #ff7488;
+    --action-hover: #ff9aaa;
+    --action-text: #240e18;
+    --focus: #ffa7b4;
+    --shadow: 0 18px 32px #09050b73;
 }
 
+/* Yuno — Spirit Dive */
 :root[data-theme="light"] {
     color-scheme: light;
-    --bg: #faf8f5;
-    --surface: #fffdfa;
-    --surface-2: #f1eae5;
-    --border: #e3d8d3;
-    --text: #231d27;
-    --text-muted: #635661;
-    --primary-text: #8d3654;
-    --action-bg: #8d3654;
-    --action-hover: #742642;
+    --bg: #f4fbf7;
+    --surface: #fbfffc;
+    --surface-2: #e4f3ea;
+    --border: #c5dfd1;
+    --control-border: #698477;
+    --text: #12281e;
+    --text-muted: #405b50;
+    --primary-text: #116449;
+    --action-bg: #116449;
+    --action-hover: #0b513b;
     --action-text: #fff;
-    --focus: #8d3654;
-    --hero-gradient: linear-gradient(118deg, #faf8f5 34%, #f1e0e1 100%);
-    --portrait-frame: #e8c5cc;
-    --shadow: 0 18px 32px #42213612;
+    --focus: #116449;
+    --shadow: 0 18px 32px #123f281c;
 }

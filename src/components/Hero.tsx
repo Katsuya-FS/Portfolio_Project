@@ -16,6 +16,8 @@ export function Hero() {
                     </div>
                 </div>
                 <div className="hero-art">
+                    <span className="hero-ornament hero-ornament-devil" aria-hidden="true" />
+                    <span className="hero-ornament hero-ornament-spirit" aria-hidden="true" />
                     <figure className="hero-portrait">
                         <img src={assetUrl('img/portrait.webp')} alt={`Portrait of ${profile.name}`} width={740} height={996} fetchPriority="high" />
                     </figure>

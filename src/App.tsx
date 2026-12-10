@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Certifications } from './components/Certifications';
 import { Contact } from './components/Contact';
 import { Education } from './components/Education';
 import { Header } from './components/Header';
@@ -25,6 +26,7 @@ export function App({ initialYear }: { initialYear: number }) {
                     <Stack />
                     <Education />
                 </div>
+                <Certifications />
                 <Contact />
             </main>
             <footer className="site-footer section-shell">

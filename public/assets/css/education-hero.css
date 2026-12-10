@@ -1,6 +1,5 @@
 .hero {
     border-bottom: 1px solid var(--border);
-    background: var(--hero-gradient);
 }
 
 .hero-inner {
@@ -65,25 +64,58 @@
     isolation: isolate;
 }
 
-.hero-art::before,
-.hero-art::after {
+.hero-ornament {
     position: absolute;
     z-index: -1;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+[data-theme="dark"] .hero-ornament-devil,
+[data-theme="light"] .hero-ornament-spirit {
+    opacity: 1;
+}
+
+.hero-ornament::before,
+.hero-ornament::after {
+    position: absolute;
     border-radius: var(--radius);
     content: "";
 }
 
-.hero-art::before {
+.hero-ornament::before {
     inset: 18px 0 0 18px;
     border: 1px solid var(--border);
-    background: var(--portrait-frame);
 }
 
-.hero-art::after {
-    inset: 42% 4px 6px 36%;
-    background-image: radial-gradient(circle, var(--primary-text) 1px, transparent 1.5px);
-    background-size: 10px 10px;
-    opacity: .35;
+.hero-ornament::after {
+    inset: -14px -10px -10px 22%;
+    pointer-events: none;
+}
+
+.hero-ornament-devil::before {
+    background-color: #59192d;
+    border-radius: 0;
+    clip-path: polygon(10% 0, 100% 0, 100% 75%, 78% 100%, 0 100%, 0 16%);
+}
+
+.hero-ornament-devil::after {
+    background: repeating-linear-gradient(132deg, transparent 0 18px, #fa506e 19px 21px, transparent 22px 36px);
+    clip-path: polygon(26% 0, 100% 0, 100% 64%, 72% 100%, 37% 100%, 66% 59%, 0 24%);
+    opacity: .6;
+}
+
+.hero-ornament-spirit::before {
+    background-color: #a9d8c1;
+    border-radius: 24% 16% 32% 18%;
+}
+
+.hero-ornament-spirit::after {
+    border-radius: 0;
+    background: repeating-radial-gradient(ellipse at 12% 30%, transparent 0 22px, #257e5e 23px 24px, transparent 25px 36px);
+    mask-image: linear-gradient(140deg, transparent 18%, #000 60%);
+    opacity: .5;
 }
 
 .hero-portrait {

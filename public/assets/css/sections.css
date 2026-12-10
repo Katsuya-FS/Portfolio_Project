@@ -22,6 +22,14 @@
     font-weight: 700;
 }
 
+.stack-status {
+    display: inline-block;
+    margin-bottom: 6px;
+    color: var(--primary-text);
+    font-size: .75rem;
+    font-weight: 600;
+}
+
 .stack-group dd {
     margin: 0;
 }

@@ -7,10 +7,11 @@ export function Stack() {
                 <h2 id="stack-title">Technical skills</h2>
             </div>
             <dl className="stack-groups">
-                {Object.entries(stack).map(([category, technologies]) => (
+                {stack.map(({ category, technologies, status }) => (
                     <div className="stack-group" key={category}>
                         <dt>{category}</dt>
                         <dd>
+                            {status && <span className="stack-status">{status}</span>}
                             <ul className="tag-list" role="list">
                                 {technologies.map((technology) => <li key={technology}>{technology}</li>)}
                             </ul>

@@ -21,11 +21,12 @@ export function Header() {
                     <a href="#projects">Projects</a>
                     <a href="#stack">Skills</a>
                     <a href="#education">Education</a>
+                    <a href="#certifications">Certifications</a>
                     <a href="#contact">Contact</a>
                 </nav>
-                <button className="theme-toggle" type="button" aria-pressed="false" aria-label="Light mode">
-                    <span className="theme-icon" aria-hidden="true">☼</span>
-                    <span className="theme-label">Light mode</span>
+                <button className="theme-toggle" type="button">
+                    <span className="theme-icon" aria-hidden="true">◐</span>
+                    <span className="theme-label">Devil Union</span>
                 </button>
             </div>
         </header>

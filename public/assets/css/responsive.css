@@ -1,4 +1,4 @@
-@media (max-width: 760px) {
+@media (max-width: 840px) {
     :root {
         --shell: calc(100% - 40px);
     }
@@ -65,6 +65,9 @@
         gap: 20px;
     }
 
+}
+
+@media (max-width: 760px) {
     .project-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 22px;
@@ -97,8 +100,12 @@
         padding: 0 14px 14px 0;
     }
 
-    .hero-art::before {
+    .hero-ornament::before {
         inset: 12px 0 0 12px;
+    }
+
+    .hero-ornament::after {
+        inset: -8px -7px -7px 22%;
     }
 
     .hero-portrait {
