@@ -14,20 +14,6 @@
     font-size: clamp(1.7rem, 3vw, 2.25rem);
 }
 
-.contact-email {
-    display: inline-block;
-    min-height: 44px;
-    padding-block: 8px;
-    color: var(--primary-text);
-    overflow-wrap: anywhere;
-    text-decoration: underline;
-    text-underline-offset: .25em;
-}
-
-.contact-email:hover {
-    color: var(--text);
-}
-
 .social-links {
     display: flex;
     flex-wrap: wrap;

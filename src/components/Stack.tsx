@@ -1,4 +1,5 @@
 import { assetUrl } from '../config';
+import { projects } from '../data/projects';
 import { stack } from '../data/stack';
 
 export function Stack() {
@@ -20,6 +21,9 @@ export function Stack() {
                                 </li>
                             ))}
                         </ul>
+                        {category === 'Frontend' && (
+                            <a className="stack-evidence" href={`#${projects[0].id}`}>See React and TypeScript in AzurePlay <span aria-hidden="true">↑</span></a>
+                        )}
                     </article>
                 ))}
             </div>

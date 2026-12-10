@@ -6,12 +6,12 @@
 .stack-groups {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
+    gap: 10px;
 }
 
 .stack-group {
     min-width: 0;
-    padding: clamp(16px, 2.2vw, 26px);
+    padding: clamp(12px, 1.7vw, 20px);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface);
@@ -36,7 +36,7 @@
     flex-wrap: wrap;
     gap: 9px 14px;
     padding: 0;
-    margin: 16px 0 0;
+    margin: 10px 0 0;
     list-style: none;
 }
 
@@ -61,4 +61,14 @@
 @media (max-width: 600px) {
     .stack-groups { grid-template-columns: minmax(0, 1fr); }
     .stack-group:first-child { grid-column: auto; }
+}
+
+.stack-evidence {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--primary-text);
+    font-size: .86rem;
+    font-weight: 600;
+    text-underline-offset: .18em;
+    text-decoration: underline;
 }

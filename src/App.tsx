@@ -6,6 +6,7 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Projects } from './components/Projects';
 import { Stack } from './components/Stack';
+import { visibleCertifications } from './data/certifications';
 import { profile } from './data/profile';
 
 export function App({ initialYear }: { initialYear: number }) {
@@ -24,7 +25,7 @@ export function App({ initialYear }: { initialYear: number }) {
                 <Projects />
                 <Stack />
                 <Education />
-                <Certifications />
+                {visibleCertifications.length > 0 && <Certifications />}
                 <Contact />
             </main>
             <footer className="site-footer section-shell">

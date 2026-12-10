@@ -67,13 +67,6 @@
 
 }
 
-@media (max-width: 760px) {
-    .project-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 22px;
-    }
-}
-
 @media (max-width: 540px) {
     .logo {
         font-size: .84rem;
@@ -86,16 +79,16 @@
 
     .hero-inner {
         grid-template-columns: minmax(0, 1fr);
-        gap: 28px;
-        padding-block: 38px;
+        gap: 14px;
+        padding-block: 24px;
     }
 
     .hero h1 {
-        font-size: clamp(2.75rem, 11vw, 4.4rem);
+        font-size: clamp(2.3rem, 10vw, 3.4rem);
     }
 
     .hero-art {
-        width: min(66%, 240px);
+        width: min(42%, 132px);
         justify-self: start;
         padding: 0 14px 14px 0;
     }

@@ -8,8 +8,12 @@ export function Projects() {
                 <h2 id="projects-title">Selected projects</h2>
             </div>
             <div className="project-grid">
-                {projects.map(({ id, title, summary, decision, tryIt, stack, image, live, repo }) => (
-                    <article className="project-card" id={id} key={id} aria-labelledby={`${id}-title`}>
+                {projects.map(({ id, title, summary, decision, tryIt, stack, image, live, repo, featured }) => (
+                    <article className={featured ? 'project-card project-card-featured' : 'project-card'} id={id} key={id} aria-labelledby={`${id}-title`}>
+                        <div className="project-heading">
+                            <h3 id={`${id}-title`}>{title}</h3>
+                            <p className="project-summary">{summary}</p>
+                        </div>
                         <img
                             className="project-card-image"
                             src={assetUrl(image.path)}
@@ -20,11 +24,6 @@ export function Projects() {
                             decoding="async"
                         />
                         <div className="project-card-copy">
-                            <h3 id={`${id}-title`}>{title}</h3>
-                            <p className="project-summary">{summary}</p>
-                            <ul className="tag-list" aria-label="Technologies used" role="list">
-                                {stack.map((technology) => <li key={technology}>{technology}</li>)}
-                            </ul>
                             <div className="project-links">
                                 <a className="button button-primary" href={live} aria-label={`Live demo for ${title}`}>
                                     Live demo <span aria-hidden="true">↗</span>
@@ -33,6 +32,9 @@ export function Projects() {
                                     Source code <span aria-hidden="true">↗</span>
                                 </a>
                             </div>
+                            <ul className="tag-list" aria-label="Technologies used" role="list">
+                                {stack.map((technology) => <li key={technology}>{technology}</li>)}
+                            </ul>
                             <dl className="project-story">
                                 <div>
                                     <dt>Try it</dt>

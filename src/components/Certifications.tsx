@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { assetUrl } from '../config';
-import { certifications } from '../data/certifications';
+import { visibleCertifications as certifications } from '../data/certifications';
 
 type Certification = (typeof certifications)[number];
 
@@ -45,15 +45,15 @@ export function Certifications() {
             <div className="section-intro">
                 <h2 id="certifications-title">Certifications</h2>
             </div>
-            <div className="certificate-carousel">
-                <button
+            <div className="certificate-carousel" data-single={count === 1}>
+                {count > 1 && <button
                     className="button button-quiet certificate-arrow"
                     type="button"
                     aria-label="Previous certificate"
                     onClick={() => setActiveIndex((index) => wrap(index - 1))}
                 >
                     <span aria-hidden="true">←</span>
-                </button>
+                </button>}
                 <div className="certificate-stack">
                     {certifications.map((certificate, index) => {
                         const offset = wrap(index - activeIndex);
@@ -74,25 +74,27 @@ export function Certifications() {
                                 </div>
                                 <div className="certificate-details">
                                     <h3>{certificate.title}</h3>
-                                    {!certificate.image && <p>Placeholder</p>}
+                                    {certificate.kind === 'credential'
+                                        ? <p>{certificate.issuer} · {certificate.date}</p>
+                                        : <p>Placeholder</p>}
                                 </div>
                             </div>
                         );
                     })}
                 </div>
-                <button
+                {count > 1 && <button
                     className="button button-quiet certificate-arrow"
                     type="button"
                     aria-label="Next certificate"
                     onClick={() => setActiveIndex((index) => wrap(index + 1))}
                 >
                     <span aria-hidden="true">→</span>
-                </button>
+                </button>}
             </div>
-            <p className="certificate-position" role="status" aria-atomic="true">
+            {count > 1 && <p className="certificate-position" role="status" aria-atomic="true">
                 <span className="certificate-announcement">{active.title}, </span>
                 {activeIndex + 1} of {count}
-            </p>
+            </p>}
         </section>
     );
 }

@@ -7,7 +7,7 @@
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     align-items: center;
     gap: clamp(24px, 6vw, 92px);
-    padding-block: clamp(52px, 7vw, 92px);
+    padding-block: clamp(28px, 4.2vw, 60px);
 }
 
 .eyebrow {
@@ -32,8 +32,8 @@
 .hero h1 {
     max-width: 11ch;
     margin: 0;
-    font: 800 clamp(3rem, 6.2vw, 5.65rem)/.99 var(--display);
-    letter-spacing: -.065em;
+    font: 800 clamp(2.85rem, 5.2vw, 4.75rem)/.99 var(--display);
+    letter-spacing: -.045em;
 }
 
 .hero-pitch {
@@ -58,7 +58,7 @@
 .hero-art {
     position: relative;
     display: grid;
-    width: min(100%, 376px);
+    width: min(100%, 286px);
     justify-self: center;
     padding: 0 20px 22px 0;
     isolation: isolate;

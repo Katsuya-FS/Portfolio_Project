@@ -24,8 +24,8 @@ export const resumeUrl = publicHttpsUrl(resume);
 
 export const socialLinks = [
     { type: 'GitHub', label: 'View my projects', url: githubUrl },
-    { type: 'LinkedIn', label: 'Connect with me', url: linkedin },
-    { type: 'Facebook', label: 'View my profile', url: facebook || 'https://web.facebook.com/alcordo.cyronejames' },
+    { type: 'LinkedIn', label: 'Connect with me', url: publicHttpsUrl(linkedin) },
+    { type: 'Facebook', label: 'View my profile', url: publicHttpsUrl(facebook) },
 ];
 
 export function assetUrl(path: string) {

@@ -1,4 +1,4 @@
-import { assetUrl, githubUrl, resumeUrl } from '../config';
+import { assetUrl, resumeUrl } from '../config';
 import { profile } from '../data/profile';
 
 export function Hero() {
@@ -11,7 +11,6 @@ export function Hero() {
                     <p className="hero-pitch">{profile.pitch}</p>
                     <div className="button-row">
                         <a className="button button-primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
-                        <a className="button button-quiet" href={githubUrl}>GitHub <span aria-hidden="true">↗</span></a>
                         {resumeUrl && <a className="button button-quiet" href={resumeUrl}>Résumé <span aria-hidden="true">↗</span></a>}
                     </div>
                 </div>

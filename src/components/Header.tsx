@@ -1,3 +1,4 @@
+import { visibleCertifications } from '../data/certifications';
 import { profile } from '../data/profile';
 
 export function Header() {
@@ -21,7 +22,7 @@ export function Header() {
                     <a href="#projects">Projects</a>
                     <a href="#stack">Tech Stack</a>
                     <a href="#education">Education</a>
-                    <a href="#certifications">Certifications</a>
+                    {visibleCertifications.length > 0 && <a href="#certifications">Certifications</a>}
                     <a href="#contact">Contact</a>
                 </nav>
                 <button className="theme-toggle" type="button">
